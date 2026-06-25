@@ -34,12 +34,16 @@ emits: ['cambiar-estado', 'eliminar-tutoria']
 </script>
 <style scoped>
 .lista {
-margin-top: 24px;
+margin-top: clamp(20px, 3vw, 36px);
+}
+.lista h2 {
+margin-bottom: 16px;
 }
 .grilla {
 display: grid;
-grid-template-columns: 1fr;
-gap: 16px;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+align-items: stretch;
+gap: clamp(14px, 2vw, 22px);
 }
 
 .vacio {

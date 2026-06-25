@@ -2,27 +2,29 @@
 <section class="formulario">
 <h2>Nueva tutoría</h2>
 <form @submit.prevent="enviarFormulario">
-<label>Estudiante</label>
+<label for="estudiante">Estudiante</label>
 <input
+id="estudiante"
 v-model="estudiante"
 type="text"
 placeholder="Nombre del estudiante"
 />
 
-<label>Curso</label>
-<select v-model="curso">
+<label for="curso">Curso</label>
+<select id="curso" v-model="curso">
 <option disabled value="">Seleccionar curso</option>
 <option>4° año</option>
 <option>5° año</option>
 <option>6° año</option>
 </select>
-<label>Motivo</label>
+<label for="motivo">Motivo</label>
 <textarea
+id="motivo"
 v-model="motivo"
 placeholder="Escribí el motivo de la tutoría"
 ></textarea>
-<label>Prioridad</label>
-<select v-model="prioridad">
+<label for="prioridad">Prioridad</label>
+<select id="prioridad" v-model="prioridad">
 <option>Normal</option>
 <option>Alta</option>
 </select>
@@ -73,26 +75,37 @@ this.error = ''
 <style scoped>
 .formulario {
 background: white;
-padding: 20px;
+height: 100%;
+padding: clamp(18px, 2.5vw, 28px);
 border-radius: 16px;
 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.formulario h2 {
+margin-bottom: 16px;
 }
 form {
 display: flex;
 flex-direction: column;
 gap: 10px;
 }
+label {
+font-weight: 600;
+}
 input,
 select,
 textarea {
-padding: 10px;
+width: 100%;
+padding: 12px;
 border: 1px solid #d1d5db;
 border-radius: 8px;
-font-family: Arial, sans-serif;
+font: inherit;
+background: white;
+color: #1f2937;
 }
 
 textarea {
 min-height: 80px;
+resize: vertical;
 }
 button {
 margin-top: 10px;
@@ -102,6 +115,15 @@ border-radius: 8px;
 background: #2563eb;
 color: white;
 cursor: pointer;
+font: inherit;
+font-weight: 600;
+transition: background-color 0.2s, transform 0.2s;
+}
+button:hover {
+background: #1d4ed8;
+}
+button:active {
+transform: translateY(1px);
 }
 .error {
 color: #b91c1c;

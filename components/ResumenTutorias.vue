@@ -62,13 +62,18 @@ export default {
 <style scoped>
 .resumen {
   background: #eef2ff;
-  padding: 20px;
+  height: 100%;
+  padding: clamp(18px, 2.5vw, 28px);
   border-radius: 16px;
+}
+
+.resumen h2 {
+  margin-bottom: 16px;
 }
 
 .datos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -84,5 +89,17 @@ strong {
   display: block;
   font-size: 28px;
   color: #2563eb;
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .datos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .datos {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

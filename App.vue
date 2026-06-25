@@ -82,24 +82,32 @@ tutoria => tutoria.id !== id
 body {
 margin: 0;
 background: #f3f4f6;
-font-family: Arial, sans-serif;
+color: #1f2937;
+font-family: Inter, Arial, sans-serif;
 }
 
 .app {
-max-width: 1000px;
-margin: 0 auto;
-padding: 32px;
+width: 100%;
+min-height: 100vh;
+padding: clamp(16px, 3vw, 48px);
 }
 
 .layout {
 display: grid;
-grid-template-columns: 2fr 1fr;
-gap: 20px;
+grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+align-items: stretch;
+gap: clamp(16px, 2vw, 28px);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 .layout {
 grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 480px) {
+.app {
+padding: 12px;
 }
 }
 </style>
